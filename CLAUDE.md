@@ -563,6 +563,499 @@ fresh keys, restore the data from the archive, re-enable the units, and
 leave `strategy.opens_paused = true` until a strategy has passed a
 pre-registered test. Nothing measured to date qualifies.
 
+### BLOCKING SHORTS HALVES THE LOSS AND FINDS NO EDGE, ON EITHER STRATEGY, 2026-12-22
+
+Read the same day, against the registration below, unchanged.
+
+**A. The engine, long or flat: the middle branch.** 837 sessions,
+2023-07-03 to 2026-10-30, 174 weekly segments:
+
+    arm    net/day    t     H1      H2     gross    t     cost    CAGR
+    BOTH   -0.529   -7.91  -0.512  -0.546  -0.081  -1.23  -0.448  -75.0%
+    LONG   -0.271   -6.50  -0.275  -0.267  -0.039  -0.94  -0.232  -50.5%
+
+    LONG - BOTH, paired by session   +0.258  t +4.62  (H1 +0.237, H2 +0.278)
+    by year, net   BOTH  2023 -47.9%  2024 -72.7%  2025 -79.3%  2026 -65.9%
+                   LONG  2023 -21.3%  2024 -55.6%  2025 -54.7%  2026 -38.8%
+
+BOTH reproduces the recorded baseline (-0.529 against about -0.53) before
+LONG is read. **Blocking shorts loses less, at t 4.6 and in both halves,
+and is not an edge**: LONG is net negative in every year. Almost all of
+the improvement is that it trades half as much -- cost 0.448 to 0.232 a
+session -- and its gross is still negative. The shorts' implied gross
+(-0.042) is about the longs' (-0.039): neither side calls the market, so
+removing one halves the bill. That is the weather-vane entry's "any rule
+that trades less loses less", not a finding about shorting.
+
+**My prediction was wrong on the branch**: I wrote "LONG loses less" and
+then named the third branch; the paired difference clears t 2 easily, so
+it is the second.
+
+**A first run was invalid and is not read.** It came in at -0.606 a day
+for BOTH, failing to reproduce, because `raw/macro`, `universe/` and
+`spreads/` had not been extracted from the archive -- every macro label
+read `unknown`. Re-extracted, re-run, and reproduced.
+
+**B. Pairs, long the laggard only, at Trading 212's costs: the
+"otherwise" branch.** 2005-2026 daily, the 20-year test's rules with the
+short leg removed:
+
+    arm       trades   net      t     H1      H2    | sector hold | EXCESS    t     H1      H2
+    CORR 20    3,148  +3.944  +4.63  +2.496  +5.392 |    +4.091   | +0.203  +0.59  +0.322  +0.084
+    CORR 10           +3.736  +3.78                 |             | +0.206  +0.41
+    CORR 40           +3.813  +5.76                 |             | +0.002  +0.01  +0.237  -0.232
+
+    (% a trade; hit 60.6% on CORR 20; costs 0.35% a round trip)
+
+Net is strongly positive because 2005-2026 rose, and holding the
+laggard's own sector over the same days earned MORE (+4.09 against
++3.94). The selection adds +0.2% at t under 0.6, below the round trip it
+costs. **Without its short leg the pair is a market bet**, as predicted:
+a sector holding does the same job without the selection.
+
+**So, on both strategies: shorting is not what made them lose, and
+blocking it does not make either one pay.**
+
+### SHORTING BLOCKED, ON BOTH STRATEGIES: PRE-REGISTERED, 2026-12-22
+
+The owner's question: would either strategy do better or worse with no
+shorts? Trading 212 Invest cannot short, so a long-only form is the only
+one that venue could run. Two tests, run on this PC, written before
+either was run.
+
+**A. The CFD engine, long or flat.** The account-faithful backtest of the
+weather-vane and volatility-band entries (`replay.history_segments`,
+`segment_config`, shipped configuration, repaired prices, Capital's
+spreads and overnight rates), 2023-07-03 to 2026-10-30, three arms
+differing ONLY in `SignalConfig.allow_short` and its mirror:
+
+    BOTH    as shipped -- must reproduce the recorded baseline, about
+            -0.53% a day, before any arm is read
+    LONG    allow_short = False
+    SHORT   longs refused, the mirror; deciding nothing. DROPPED before
+            any run: the engine has `allow_short` and no `allow_long`, and
+            an engine change for an arm that decides nothing is not worth it
+
+    pass    LONG net positive at t >= 2 a day AND both halves positive
+            -> a long-only engine is worth registering for Trading 212
+    better  LONG beats BOTH paired by day at t >= 2, net not positive
+            -> blocking shorts loses less; not an edge
+    otherwise -> shorting is not what made the engine lose
+
+**B. Pairs, long the laggard only.** The 20-year daily pair test below,
+CORR 20 (10 and 40 secondary), with the short leg removed: when a pair
+opens, buy only the laggard; close on the same rules. Costs at Trading
+212's: 0.30% FX round trip (confirmed in the SP500 project, 2026-08-22)
+plus 0.05% of spread, no financing, no borrow.
+
+    control   the laggard's own sector, equal-weighted, held over the
+              same days -- a long-only trade earns the market's drift
+              whatever it selects, so only the EXCESS over this says
+              anything about the pair
+    pass      net positive at t >= 2, AND the excess over the control
+              positive at t >= 2, both halves of each
+              -> a long-only reversion rule worth a test without hindsight
+    otherwise -> without its short leg the pair is a market bet, and
+                 selecting laggards adds nothing a sector holding lacks
+
+**Stated in advance.** A: LONG loses less than BOTH, since the account's
+shorts earned only while the market fell and 2023-26 mostly rose -- but
+gross is near zero on every cut, so the third branch. B: net positive,
+because 2005-2026 rose, and the excess near zero or negative, as in the
+SP500 project's long-only work: the "otherwise" branch.
+
+### TWENTY YEARS SAYS THE PAIRS EDGE WAS REAL ONCE AND IS GONE, 2026-12-22
+
+Read the same day, on this PC, against the registration below, unchanged.
+5,494 sessions, 107 names, decide at the close and fill at the next open:
+
+    arm       trades  gross     t   | shares net    t     H1      H2   | CFD net    t
+    CORR 10    1,627  +0.396  +0.96 |   +0.188   +0.46  +0.845  -0.468 |  -1.605  -3.71
+    CORR 20    3,349  +0.453  +1.31 |   +0.246   +0.71  +1.039  -0.546 |  -1.535  -4.29
+    CORR 40    6,604  +0.632  +2.07 |   +0.426   +1.39  +1.130  -0.279 |  -1.350  -4.30
+    DIST 20    5,572  +0.240  +0.99 |   +0.030   +0.12  +0.636  -0.575 |  -1.792  -7.02
+
+    (% a pair trade, $1 a leg; about a quarter converge; held a median 51
+    sessions; halves split at the median entry day, about 2015)
+
+    shares net by year, CORR 20: 2006-2014 positive in 8 of 9 (2008 +1.89,
+    2009 +3.28); 2015-2026 negative in 7 of 12 (2016 -2.39, 2023 -3.62);
+    2020 -0.90
+
+**The "otherwise" branch.** No count reaches t 2 net, even at the cheap
+cost model, and every one is NEGATIVE in the second half. Only CORR 40's
+gross clears t 2, so the middle branch fails too. **The 2024-2026 lead
+was three years of luck**: over twenty years the same rule earns in
+2006-2014 and loses on balance since, which is the decay the literature
+records, arriving on schedule. It did earn in 2008-09; it did not in
+2020. On Capital's CFD terms every arm loses about 1.4-1.8% a trade at
+|t| above 3.7. Pairs are closed on these names.
+
+**Prediction right** (third branch), stated before the run. The
+future-chosen mutation reads +2.56 to +2.76 gross at t 11-18, so the
+scorer sees convergence when it is there. And survivorship ran in the
+idea's FAVOUR throughout: these are 2026's survivors, and they still lose.
+
+### CORRELATION PAIRS OVER TWENTY YEARS, OWNING THE SHARES: PRE-REGISTERED, 2026-12-22
+
+The owner's decision, to test the one lead the pair work left -- CORR
+10/20/40, positive net of an owning-the-shares cost model in both halves
+of 2024-2026, post hoc. Run on this PC, on the archive's daily store,
+2005-01-03 to 2026-11-03: about seven times the sample, and 2008 and 2020
+in it, when pairs are said to break. Written before any daily pair was
+formed.
+
+    data       the `1d` store (yfinance, split- and dividend-adjusted), the
+               names in `universe.sectors`; a name joins once it has 95% of
+               a formation window -- so late listings enter late
+    prices     decide on day t's CLOSE; every fill at day t+1's OPEN
+    formation  the 252 sessions before; same-sector pairs ranked by the
+               correlation of daily close-to-close returns (CORR)
+    trading    the next 126 sessions, re-formed every 21; open at 2 x the
+               formation sd of the rebased-price spread, close on crossing
+               zero or at the window's end -- the rules of the hourly test,
+               unchanged
+    cost       owning the shares, as in the entry below: 0.10% a round
+               trip for the pair, 0.5%/yr borrow on the short, no financing
+               on the long
+    statistic  net per trade, per entry-day means, Newey-West t lag 20;
+               halves split at the median entry day
+
+    pass       CORR 10, 20 AND 40 each net positive at t >= 2, and each
+               positive in both halves
+               -> a real edge before survivorship: the next test is names
+                  chosen without hindsight, then a venue that can short
+                  shares. Nothing is traded on a backtest
+    gross positive at t >= 2 on all three, the cheap net not
+               -> real, and the cost model decides it
+    otherwise  -> the 2024-2026 lead was three years of luck; pairs are
+                  closed on these names
+
+    secondary, deciding nothing: DIST 20; Capital's CFD terms (0.129%
+    spread a leg a round trip -- the measured median -- 7.86%/yr long,
+    0.25%/yr short); net by year, with 2008 and 2020 named; share
+    converging; a future-chosen mutation, which must read strongly positive
+
+**Stated in advance.** Expected: the third branch or the second. Pairs
+trading is documented as decaying through the 2000s and earning in
+crises, so a positive gross is plausible; t >= 2 on all three counts net
+of cost is not. Survivorship flatters this run more than the hourly one,
+because twenty years is long enough for names to fail -- and none here did.
+
+### PAIRS REPRICED: THE INSTRUMENT IS THE COST, NOT THE COUNT, 2026-12-22
+
+POST HOC, on the owner's questions after the sweep was read -- does the
+count, the re-choice interval, or a cheaper way to hold the trade help.
+Secondary readings; nothing here decides or adopts anything. Every arm
+re-priced from the same trades under three models:
+
+    CFD     Capital's RECORDED terms (capital_rules.toml): long 7.86%/yr,
+            short 0.25%/yr, measured spread, no FX fee on P&L. The 6%
+            long-only assumption above understated it
+    shares  owning both legs unlevered at a low-cost broker: 0.10% a
+            round trip for the pair, 0.5%/yr borrow on the short, no
+            financing on the cash-paid long. ASSUMED, not measured
+
+    net per trade, %   gross            CFD              shares        shares H1 / H2
+    DIST 20         +0.885 t 0.92   -1.155 t -1.16   +0.681 t 0.70   +0.956 / +0.406
+    CORR 10         +1.641 t 2.32   -0.363 t -0.47   +1.437 t 2.02   +0.240 / +2.634
+    CORR 20         +1.072 t 1.33   -0.969 t -1.12   +0.867 t 1.07   +0.893 / +0.841
+    CORR 40         +0.934 t 0.93   -1.110 t -1.08   +0.729 t 0.73   +1.085 / +0.374
+    DIST 40 / 80    negative gross; every cost model loses
+
+    re-choosing the arm, on its own cost model's net
+      monthly, look back 63 / 126 / 252d   CFD -2.99 / -3.91 / -2.32
+                                           shares -1.22 / -0.62 / -0.49
+      quarterly, look back 126d            CFD -1.84   shares +0.18 (t 0.17,
+                                           H1 +2.04, H2 -1.68)
+
+**The count is not the lever and neither is the cadence.** No count wins
+under every cost model, and every re-choice interval does worse than
+leaving one arm fixed -- the 2026-12-22 entry below, now at four cadences.
+
+**Leverage costs nothing in itself; the CFD does.** CFD financing is
+charged on the full notional whatever margin is posted, so holding less
+of a CFD scales the cost with the position and changes no percentage.
+What removes about 1.4% a trade is a different instrument: a long paid
+for in cash pays no interest, and borrowing a large cap to short costs a
+fraction of what Capital charges to hold a long.
+
+**And under that model one thing lives.** CORR 10, 20 and 40 are positive
+net of the cheap model in BOTH halves -- three adjacent counts, which is
+the shape the sweep's registration asked for -- at t 2.02, 1.07 and 0.73
+against the 2.6 it required. It is post hoc, on a cost model assumed
+rather than measured, on under three years of names chosen in 2026. A
+lead for a registration on the 2005-2026 daily store, not a result.
+
+### RE-CHOOSING MONTHLY CHASES NOISE AND LOSES MORE, 2026-12-22
+
+Read the same day, against the registration below, unchanged.
+
+    arm                     trades  gross     t    spread   fin    net      t     H1      H2
+    MONTHLY RE-CHOICE          916  -0.408  -0.41  0.339  1.299  -2.046  -1.99  -2.562  -1.533
+    (fixed DIST 20, below)     749  +0.885  +0.92                -0.717  -0.72
+    M1 chosen with hindsight   577  +4.426  +5.26                +2.875  +3.33
+
+    arms chosen over 34 formations: 12 different ones, switching on 18 of
+    33 re-choices; net by year 2024 -3.19  2025 -3.22  2026 +2.21
+
+**The "otherwise" branch, and worse than not choosing.** Re-choosing turns
+a gross of +0.89 into -0.41 and roughly triples the net loss. It picked
+twelve different arms and changed its mind more often than not: what did
+best over the last six months says nothing about the next, which is the
+sweep's conclusion arrived at by acting on it. The hindsight mutation
+reads +4.43 gross, so the choice is wired in; it is the information that
+is missing, not the plumbing.
+
+### RE-CHOOSING THE PAIR SETTINGS EVERY MONTH: PRE-REGISTERED, 2026-12-22
+
+The owner's answer to "a sweep always finds a best cell": re-test
+regularly, monthly, and adjust. The pairs are already re-formed every 21
+sessions; what this adds is re-choosing the ARM -- ranking and count, the
+15 of the sweep below -- at every formation, from evidence available then.
+
+    choice     at each formation date, the arm whose trades CLOSED in the
+               previous 126 sessions (and before the date) had the best
+               mean net; fewer than 20 such trades -> DIST 20, the original
+               primary. Ties to the earlier-listed arm
+    trades     that formation's pairs from the chosen arm, scored exactly
+               as in the sweep
+    pass       net positive at t >= 2, both halves positive
+               -> the monthly re-choice is a real lever, worth a longer test
+    otherwise  -> re-choosing the settings monthly does not rescue pairs
+
+**Stated in advance.** Expected to fail: the sweep shows no arm with a
+stable net, and choosing among arms on six months of their own noise
+tends to chase whichever arm was lucky last.
+
+### PAIR COUNT AND RANKING: NO BAND, ONE SPIKE, 2026-12-22
+
+Read the same day, against the registration below, unchanged. DIST 20
+reproduces the entry below exactly (749 trades, +0.885 gross).
+
+    net per trade, %     5        10       20       40       80
+    DIST              -3.263   -1.140   -0.717   -2.073   -2.254
+    CORR              -1.097   +0.074   -0.527   -0.668   -1.469
+    DIST+ (corr>=0.7) -2.311   -0.479   -1.061   -1.858   -1.730
+
+    gross, CORR       +0.478   +1.641   +1.072   +0.934   +0.104
+                               t 2.32   t 1.33   t 0.93
+    net of spread     +0.137   +1.315   +0.728   +0.588   -0.231
+    alone, CORR
+
+**The "otherwise" branch: no band passes, and no single cell either.** The
+only net-positive cell, CORR 10, is +0.074 at t 0.10 and negative in the
+first half. Its gross of +1.64 at t 2.32 is the best of fifteen and sits
+between +0.48 and +1.07 -- a spike, which is what the pass rule was
+written to refuse. Ranking by return correlation does lean the right way
+before financing at 10-40 pairs, more than distance does; none of it is
+significant, and the correlation floor (DIST+) helps nothing.
+
+### HOW MANY PAIRS, AND RANKED BY CORRELATION: PRE-REGISTERED, 2026-12-22
+
+The owner's follow-up: keep only the closest pairs, discard the poorly
+correlated ones, and find the right count. Two things are new against the
+entry below. The distance method ranks on how close two PRICE PATHS
+stayed, which favours quiet names, not on how well their daily moves
+CORRELATE; and the count was tried at 5 and 20 only. Everything else is
+the entry below, unchanged -- formation 252, re-formed every 21, trading
+126, open at 2 sd, close on crossing, same costs and financing.
+
+    ranking    DIST  sum of squared differences of rebased prices (as below)
+               CORR  correlation of daily D returns over the formation
+               DIST+ the DIST ranking among pairs whose return correlation
+                     is at least 0.7 only
+    counts     5, 10, 20, 40, 80 pairs a formation -- fewer when DIST+
+               has fewer qualifying pairs, and the count is reported
+    arms       15, so the bar rises for the looks
+
+    pass       for one ranking, net positive at t >= 2.6 AND positive in
+               both halves at THREE ADJACENT counts -- a band, never the
+               best single cell, which a sweep can always produce
+               -> worth a longer test (2005-2026 daily) before any engine
+                  work; nothing is traded on a screen
+    otherwise  -> selecting tighter or better-correlated pairs does not
+                  make pairs pay on these names, and the count is not the
+                  lever
+
+    secondary, deciding nothing: net of spread alone (financing is an
+    assumption); hit rate; share converging; median hold
+
+**Stated in advance.** Expected: no band passes. The 5 closest pairs were
+the worst arm below, so a tighter selection is not obviously better;
+correlation may lift gross a little, since a correlated pair shares its
+shocks, but financing over seven-week holds still exceeds any gross this
+family has shown.
+
+### SELECTED PAIRS: A LEAN BEFORE COST, NOT SIGNIFICANT, AND FINANCING EATS IT, 2026-12-22
+
+Read the same day, against the registration below, unchanged. Trading
+2024-01-04 to 2026-11-02, 176 distinct pairs:
+
+    arm                    trades  gross     t    spread   fin    net      t     gross H1  H2
+    PRIMARY 252d, top 20      749  +0.885  +0.92  0.357  1.245  -0.717  -0.72   +1.173  +0.597
+    formation 126d          1,238  -0.632  -0.85                -2.145  -2.81
+    pairs across sectors      852  +0.175  +0.23                -1.445  -1.89
+    top 5 pairs               197  -1.555  -1.08                -3.263  -2.24
+    open at 1.5 / 2.5 sd  953/586  +0.715 / +0.778              -0.864 / -0.912
+
+    (% a pair trade on $1 a leg; held a median 49 sessions; primary net of
+    spread alone +0.528; gross by year 2024 +0.258  2025 -0.727  2026 +3.330)
+
+**The "otherwise" branch, by the registered rule**: gross is positive in
+both halves and nowhere near t 2. The shape is a fat-tailed bet, not a
+steady reversion: 36% of trades converge and earn +12.8% gross, the other
+64% time out at -5.8%. One year carries it (2026 +3.3%), 2025 loses, and
+the six-month formation, the five closest pairs and cross-sector pairs all
+lose gross. The closest-looking pairs being the worst is the warning.
+
+**What is new is which cost binds.** A converging pair takes about seven
+weeks, so the assumed CFD financing (1.25% a trade) is three and a half
+times the spread (0.36%). Before financing the primary nets +0.53% --
+still at t under 1. My prediction (gross positive, middle branch) was
+right on the sign and wrong on significance, and I put spread ahead of
+financing as the cost that mattered. It is the other way round.
+
+**Checked by mutation**: pairs chosen on the trading window itself read
++6.73% gross at t 26, so the scorer sees convergence when it is there.
+
+### SELECTED PAIRS, CHOSEN ON THE LAST YEAR: PRE-REGISTERED, 2026-12-22
+
+The owner's follow-up: rather than a stock against its whole sector,
+trade specific PAIRS chosen because they moved together over the recent
+6-12 months -- the distance method of Gatev, Goetzmann & Rouwenhorst. A
+close pair might revert where a sector basket did not. Same archive,
+same repaired loader, same D (decide) and E (deal) prices as the entry
+below. A SCREEN. Written before any pair was formed.
+
+    formation  the 252 sessions BEFORE each formation date; each name's
+               D price rebased to 1 at the window's start; distance = the
+               sum of squared differences between two rebased series;
+               candidates = every pair in the same sector (96 names)
+    selection  the 20 closest pairs; a name may sit in several
+    re-formed  every 21 sessions; each formation trades for the NEXT 126
+               sessions and never sees them, so six portfolios overlap,
+               as in the paper. First trade 2024; last 2026-11-02
+    trading    prices rebased to 1 at the trading window's start; spread =
+               difference of the two; OPEN when |spread| > 2 x its
+               formation-window sd: $1 long the laggard, $1 short the
+               leader. CLOSE when the spread crosses zero, or at the
+               window's end. May reopen. Read on D, filled at E that day
+    cost       each leg's measured spread_bp, half at entry and half at
+               exit; financing ASSUMED 6%/yr on the $1 long leg per
+               calendar night, reported apart. Earnings NOT excluded: a
+               report that breaks a pair for good is the risk being tested
+    statistic  net per trade, per entry-day means, Newey-West t lag 20
+
+    pass       net positive at t >= 2 AND positive in both halves
+               -> worth building pair positions into the engine; names
+                  chosen without hindsight before anything else
+    gross positive at t >= 2, net not -> real, not tradeable at Capital
+    otherwise  -> recent co-movement does not pick pairs that converge
+                  profitably on these names
+
+    secondary, deciding nothing: a 126-session formation; pairs across
+    sectors too; the 5 closest pairs; opening at 1.5 and 2.5 sd; how many
+    trades converge against time out, and what each earns; net by year
+
+**Stated in advance.** Expected: gross positive -- a selected pair should
+revert more than a sector basket -- but a trade held for weeks pays about
+0.26% of spread across two legs and about 0.3% of assumed financing, so
+the middle branch. The entry below found no reversal at all, which argues
+for the last.
+
+### STAT ARB: NO RESIDUAL REVERSAL, AND TWO LEGS OF SPREAD, 2026-12-22
+
+Read the same day, against the registration below, unchanged. 962
+sessions, 96 names in six sectors, 7 price repairs applied by the loader;
+S has mean +0.005 and sd 1.06, so the residual is scaled as intended.
+
+    arm                  trades  gross     t    spread   fin    net      t     H1      H2
+    PRIMARY |S|>=2, 5d    2,801  -0.071  -0.50  0.310  0.113  -0.494  -3.44  -0.673  -0.314
+    hold 1                3,035  -0.003  -0.05  0.311  0.023  -0.337  -7.02
+    hold 2                2,980  -0.038  -0.54                -0.393  -5.58
+    hold 10               2,498  -0.121  -0.52                -0.659  -2.82
+    threshold 1.5         7,218  +0.072  +0.74                -0.349  -3.58
+    threshold 2.5         1,044  +0.101  +0.53                -0.318  -1.69
+    market as the hedge   2,941  +0.097  +0.60  0.327         -0.350  -2.15
+
+    (% a trade on the name's notional, per entry-day means, Newey-West t;
+    primary gross by year 2023 -0.348  2024 -0.175  2025 +0.469  2026 -0.351)
+
+**The "otherwise" branch: residual reversal is absent on these names at
+this horizon.** Gross is not positive at any hold or threshold, never
+reaches |t| 0.75, and changes sign between halves and between years. The
+signal scores BELOW the same trades with signs shuffled across names
+(+0.062 gross). And the cost is what was predicted: about 0.31% a trade in
+spread across two legs, plus about 0.11% of assumed financing over five
+nights -- four times the largest gross any arm produced.
+
+**My prediction was half wrong**: I expected a small positive gross, the
+middle branch. There is none, which is worse for the idea than predicted.
+
+**The scorer is not inert, checked by mutation.** The signal signed by the
+FUTURE hold-period residual reads +6.08% gross at a 100% hit rate; signs
+shuffled across names read +0.06%. A screen on the archive; nothing here
+touches the engine. This entry's script and every pair test's that followed
+are in `cfdinvest/research/statarb/`, and the primary reproduces to the
+decimal from there.
+
+### SECTOR-NEUTRAL RESIDUAL REVERSAL (STAT ARB): PRE-REGISTERED, 2026-12-22
+
+The owner's question, after the close: is there an edge in statistical
+arbitrage? It is the one family that never needs the side of the market,
+which is the thing seven tests here found unpredictable. Its nearest
+relative was screened on 2026-09-27 -- cross-sectional reversal, about
++0.1% a trade before cost at t under 0.75, sign flipping by year -- but
+never sector-neutral, never hedged, and never costed on both legs. A
+SCREEN, on the off-box archive (`cfdinvest-data-20261104.tar.gz`) read
+through `DataRepository.load_market` so split and spin-off repairs apply;
+nothing in the dealing path, nothing adopted. Written before any residual
+was computed.
+
+    data       capital_1h, session bars, the 104 US shares, 2023-01-03 to
+               2026-11-03; sectors from `universe.sectors`, sectors with
+               fewer than 4 names dropped (real estate, utilities)
+    prices     D = open of each session's SECOND-TO-LAST bar (decision);
+               E = open of its LAST bar (deal). Positional, so DST and half
+               days cannot move them. The signal reads D only; every fill
+               is at E, an hour later -- no price is both read and dealt
+    hedge      the name's sector, equal-weighted, LEAVE-ONE-OUT
+    residual   e = r_name - beta * r_sector on D-to-D daily returns; beta
+               and the residual's sd from OLS on the 60 sessions BEFORE
+               the day
+    signal     S = sum of the last 5 sessions' e / (sd * sqrt 5)
+    PRIMARY    |S| >= 2: take the opposite side of the name, hedged with
+               beta x its sector basket the other way; hold 5 sessions,
+               E to E; no stop, no early exit
+    excluded   an entry whose signal window or hold contains the name's
+               earnings date -- a large residual there is news
+    cost       each leg's own measured spread_bp, half at entry and half
+               at exit; the basket at its members' mean, scaled by |beta|.
+               Financing ASSUMED at 6%/yr on the long leg's notional a
+               night and nothing on the short -- the archive holds no
+               per-instrument overnight rates -- and reported apart
+    statistic  per entry-day mean net, Newey-West t with lag 4 (the holds
+               overlap)
+
+    pass       net positive at t >= 2 AND positive in both chronological
+               halves -> worth building pair positions into the engine and
+               measuring there; nothing is traded on a screen
+    gross positive at t >= 2, net not
+               -> real, and not tradeable at Capital's spreads
+    otherwise  -> residual reversal is absent on these names at this horizon
+
+    secondary, deciding nothing: holds of 1, 2 and 10 sessions; thresholds
+    1.5 and 2.5; the market (all names) as the hedge instead of the sector;
+    long-name and short-name trades apart; net by year; trade count
+
+**Stated in advance.** Expected: gross positive and small, about
+0.1-0.2% a trade, against roughly 0.3% of two-legged spread -- the middle
+branch, or the last. Survivorship flatters this test (the candidates were
+chosen in 2026, so no pair here ended in a bankruptcy or a takeover), so
+a null is trustworthy and a pass would need names chosen without
+hindsight before it meant anything.
+
 ### Before the close
 
 All queued layers are built, tested and pushed. The suite is green.
