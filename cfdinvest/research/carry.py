@@ -11,10 +11,15 @@ cost is Capital's daily fee of 0.01096% (about 4.0%/yr) on each cross plus
 Nothing here touches the engine and nothing is adoptable from it. Run from
 the repo root:
 
-    python -m cfdinvest.research.carry <data_root> <rates_dir>
+    python -m cfdinvest.research.carry <data_root> [rates_dir]
 
-``rates_dir`` holds FRED's public CSVs, ``IR3TIB01{XX}M156N`` saved as
-``US.csv``, ``EZ.csv`` and so on.
+``rates_dir`` defaults to ``carry_rates/`` beside this file: FRED's public
+CSVs of ``IR3TIB01{XX}M156N``, saved as ``US.csv``, ``EZ.csv`` and so on,
+downloaded on 2026-12-23 from
+``https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01USM156N``
+(change the code for each country). They are committed because FRED
+revises history, so a fresh download need not reproduce the recorded
+result to the decimal.
 """
 
 from __future__ import annotations
@@ -157,4 +162,5 @@ def main(root: Path, rates_dir: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    rates_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent / "carry_rates"
+    main(Path(sys.argv[1]), rates_dir)
