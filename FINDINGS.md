@@ -1,8 +1,8 @@
 # Findings
 
 What ten weeks of building and testing a short-horizon CFD strategy found,
-from 2026-08-24 to 2026-11-04, plus the statistical-arbitrage tests run on
-its archive on 2026-12-22. The short version: **the strategy had no
+from 2026-08-24 to 2026-11-04, plus the statistical-arbitrage and currency-carry tests
+run on its archive on 2026-12-22 and 23. The short version: **the strategy had no
 edge, and nothing tried in its place found one.** This file is the summary.
 `CLAUDE.md` holds the full record, with every figure, every
 pre-registration and every retraction, in the order they happened.
@@ -106,7 +106,7 @@ result.
   would survive, it made 1.2%. The result came from the two winners, not
   from the rule.
 
-## After the close: statistical arbitrage and pairs
+## After the close: statistical arbitrage, pairs and carry
 
 Run on the archived data on 2026-12-22, each test written down before it
 ran. Stat arb was the one family that never needs to know which way the
@@ -131,6 +131,11 @@ market goes, which is the thing every earlier test found unpredictable.
   as much. It still lost money in every year. Pairs with only the laggard
   bought, which is all Trading 212 Invest allows, earned less than simply
   holding the laggard's sector.
+- **Currency carry** (long the three highest-yielding major currencies
+  against the three lowest, monthly, 2006-2026, run 2026-12-23). About
+  1.7% a year before costs, not significant, with 2008 costing a fifth of
+  the book. Capital's overnight fee, about 4% a year on each position, is
+  larger than the whole interest differential: -2.6% a year net.
 
 ## Lessons about method, which outlive the strategy
 

@@ -563,6 +563,97 @@ fresh keys, restore the data from the archive, re-enable the units, and
 leave `strategy.opens_paused = true` until a strategy has passed a
 pre-registered test. Nothing measured to date qualifies.
 
+### CARRY EARNED LESS THAN CAPITAL'S FEE, AND WAS WEAK BEFORE IT, 2026-12-23
+
+Read the same day, against the registration below, unchanged. 244
+months, 2006-07 to 2026-10, `cfdinvest/research/carry.py`:
+
+    arm                        gross     t     net      t     H1      H2    net/yr
+    PRIMARY, Capital fee      +0.142  +1.05  -0.198  -1.46  -0.288  -0.107   -2.6%
+      spot -0.079 (t -0.58)   carry +0.221   fee 0.334   spread 0.006
+    fee at 0.5%/yr (IG)       +0.142  +1.05  +0.094  +0.70  +0.004  +0.185   +0.9%
+    one cross, top v bottom   +0.248  +1.22  -0.088  -0.43
+    ranks lagged two months   +0.136  +1.01  -0.203  -1.50
+    MUTATION hindsight        +3.478 +28.34
+    MUTATION shuffled, 200    +0.042 mean gross, sd of draws 0.108
+
+    (% a month)
+    net by year  2008 -23.3%  2009 +19.1%; negative in 14 of 21 years,
+                 including every year 2013-2020; none above +3.8% after 2009
+
+**The "otherwise" branch.** Gross is +0.14% a month, about 1.7% a year,
+at t 1.05, and sits under one standard deviation of shuffled ranks above
+them. The interest differential paid +2.65% a year, and spot moves took
+back about a third of it, which is roughly what uncovered interest
+parity predicts. Capital's daily fee, about 4.0% a year, is larger than
+the whole differential. **It loses net at Capital in both halves, and
+even at IG's 0.5% fee it is +0.9% a year at t 0.70.**
+
+**The prediction was right**: the third branch, with the fee about the
+size of the differential. 2008 cost a fifth of the book in one year, as
+documented for carry, and the near-zero G10 rates of 2009-2021 left
+nothing to collect. The mutation reads +3.48% a month at t 28, so the
+scorer sees the cross-section when it is there.
+
+**What the comparison with the SP500 project adds.** Trading 212 Invest
+holds shares in pounds and has no currency positions, so carry was only
+ever possible through a CFD broker -- and on retail CFD terms, a fee
+charged on both sides of a cross takes more than the premium pays.
+
+### G10 CURRENCY CARRY AT CAPITAL'S FINANCING: PRE-REGISTERED, 2026-12-23
+
+The owner's question after the pairs work: are there other methods like
+stat arb worth a look? Carry was the recommendation. It is not
+arbitrage: it is a premium for bearing a known crash risk, which is the
+kind of return that has survived publication better than anomalies.
+Every test here so far failed on cost or decay; carry is tested
+"for completeness", on the owner's word, and run on this PC. Written
+before any return was computed.
+
+    currencies  USD EUR GBP JPY AUD NZD CAD CHF -- the eight with daily
+                prices in the archive's `1d` store (USD pairs, inverted
+                where quoted USDxxx)
+    rates       OECD 3-month interbank, monthly, from FRED's public CSV
+                (IR3TIB01{US,EZ,GB,JP,AU,NZ,CA,CH}M156N, no key, read
+                2026-12-23). EUR and GBP end 2026-01 and are carried
+                forward from there; any gap is carried forward
+    decide      each month's last close; rank by the PREVIOUS month's rate
+                (the month in progress is not yet published)
+    PRIMARY     three crosses, each 1/3 of notional: highest-yielder long
+                against lowest, second against second-lowest, third
+                against third-lowest; held to the next month's last close
+    return      the cross's spot change + the rate differential accrued
+                over the month's calendar days, at the rates ranked on
+    cost        Capital's published overnight formula, tom-next +/- a
+                daily fee of 0.01096% -- 4.0%/yr on each cross's notional,
+                calendar days. It matches the ~4% markup the share rates in
+                `capital_rules.toml` imply (7.86% long, 0.25% short).
+                Spread 3bp a round trip on a cross that changes. Tom-next
+                is taken as the 3-month differential, which ignores the
+                basis
+    span        2006-06 to 2026-10 (AUDUSD starts 2006-05-16)
+    statistic   monthly net return, t across months (no overlap)
+
+    pass        net positive at t >= 2.5 AND positive in both halves
+                -> carry survives Capital's fee; nothing is traded on it,
+                   the project is closed
+    gross (spot + differential, no fee or spread) positive at t >= 2.5,
+      net not   -> carry is real and Capital's daily fee takes it
+    otherwise   -> G10 carry did not pay over 2006-2026 even before cost
+
+    secondary, deciding nothing: the fee at 0.5%/yr (IG's published FX
+    admin fee); spot and differential apart; net by year, 2008 named; one
+    cross (top against bottom); ranks lagged two months. Mutations: ranks
+    set on the NEXT month's realised return must read strongly positive,
+    and ranks shuffled must read near zero
+
+**Stated in advance.** Expected: the third branch, possibly the second.
+Carry crashed in 2008 and earned little while G10 rates sat near zero
+through 2009-2021, and the 4%/yr fee is about the size of the top-three
+against bottom-three differential in most years -- so net negative almost
+whatever gross does. The bar is t 2.5, not 2, because this is roughly the
+thirtieth pre-registered test in the file.
+
 ### BLOCKING SHORTS HALVES THE LOSS AND FINDS NO EDGE, ON EITHER STRATEGY, 2026-12-22
 
 Read the same day, against the registration below, unchanged.
