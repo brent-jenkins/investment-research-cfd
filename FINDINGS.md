@@ -195,7 +195,52 @@ cheap, and futures carry no financing markup. But costs only decide the
 result when there is something before costs to keep, and in these tests
 there almost never was. The only consistently positive figure across
 this project and its Trading 212 predecessor was the market's own rise,
-and that is had most cheaply by holding an index fund.
+which no strategy here improved on.
+
+## What these tests rule out, and what they do not
+
+**Within the data and venues available to this project, the tests found
+no substantial edge, and the evidence for that is strong.** Three things
+support it.
+
+- **The tests could see a real edge.** A model that called the side of a
+  share right 54% of the time would have stood out by about ten standard
+  errors (the standard error on the hit rate was near 0.4 percentage
+  points). Every model sat within one standard error of 50%.
+- **The tests were checked to be working.** Every test was run again with
+  a version that could see the answer in advance, and every one of those
+  scored strongly positive. The nulls describe the market, not broken
+  test equipment.
+- **The same answer came by many routes.** More than thirty
+  pre-registered tests covered direction, which shares to trade, time of
+  day, holding period, pairs and carry. Seven separate ways of predicting
+  direction all landed at a coin flip.
+
+**What they do not cover, and why each stays open:**
+
+1. **Smaller companies.** At Capital, shares of $300m-$2bn cost a median
+   0.66% a round trip and $2-10bn cost 0.51%, which ruled them out before
+   any test. A share broker would be cheaper, but a fair test needs
+   company lists chosen without hindsight, which this archive lacks.
+2. **Data the project never had:** consolidated order flow, options
+   prices, analysts' earnings forecasts, and fundamentals recorded as they
+   were known at the time.
+3. **Holding for months to years** on value, momentum or quality rankings.
+   Its fair test also needs a survivor-free list. The Trading 212 project's
+   long-only work landed at about the index.
+4. **Premiums paid for bearing a risk**, such as merger arbitrage (buying a
+   takeover target and earning the gap to the offer price) or selling
+   options. Currency carry was the one tested, and it failed. These are
+   rewards for accepting occasional large losses, not edges. A strategy
+   built on one should be judged on its worst year as well as its
+   average.
+
+**Why a substantial edge was unlikely anyway.** A lasting edge needs
+information other traders lack, costs lower than theirs, or being paid
+to carry a risk they avoid. A retail account using free public data has
+the first two only by accident, and professional firms compete hard for
+exactly that data. Any new idea should be registered and tested the same
+way, not assumed to work or to fail.
 
 ## Lessons about method, which outlive the strategy
 
