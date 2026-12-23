@@ -137,6 +137,66 @@ market goes, which is the thing every earlier test found unpredictable.
   the book. Capital's overnight fee, about 4% a year on each position, is
   larger than the whole interest differential: -2.6% a year net.
 
+## If trading were free: the before-cost figure for every test
+
+Most of these results were lost to costs, so the obvious question is
+whether a cheaper broker would rescue any of them. This table answers it
+from the recorded figures, with every cost set to zero. Each figure is
+the test's own "gross" reading, taken from its entry in `CLAUDE.md`, and
+none is re-estimated here. A t-statistic of about 2 is the usual minimum
+for an effect to be distinguishable from chance.
+
+**Losing or flat before any cost.** No broker can help these.
+
+| Test | Before costs | t |
+| --- | --- | --- |
+| The CFD engine as shipped, 2023-2026 | -0.08% a day | -1.2 |
+| The same, long or flat only | -0.04% a day | -0.9 |
+| Holding positions for days instead of hours | -0.07% a day | not recorded |
+| Fifteen names by volatility, quiet / middling / loud | -0.04 / -0.03 / +0.005% a day | -1.3 / -1.2 / +0.1 |
+| A share against its sector (residual reversal) | -0.07% a trade | -0.5 |
+| A model refitted daily on the last fortnight | -0.02% a call | -0.6 |
+| The last hour's minute bars, next hour | -0.02% a call | -0.8 |
+| Claude Sonnet 5 choosing the side of loud names | -0.01% a call | -0.1 |
+| A company's own 8-K filings, read by Claude | -0.04% a call | -0.4 |
+| Live headlines, 26 sessions | -0.17% a call | -0.9 |
+| Nasdaq's signed order flow, first half-hour | +0.02% a call (the same signs shuffled: +0.02%) | +1.6 |
+
+**Positive before costs, but too weak to rely on.** A free broker would
+leave these looking like noise.
+
+| Test | Before costs | t |
+| --- | --- | --- |
+| Pairs chosen on the last year, 2024-2026 | +0.89% a trade | +0.9 |
+| The best of fifteen pair settings | +1.64% a trade | +2.3, an isolated spike among its neighbours |
+| Pairs over twenty years, 10 / 20 / 40 pairs | +0.40 / +0.45 / +0.63% a trade | +1.0 / +1.3 / +2.1 |
+| Trend following on 21 index, commodity and currency markets | positive | +1.1, and -0.1 since 2016 |
+| Trend following on 12 coins chosen in 2018 | +1.5bp a day | +1.9 |
+| Currency carry, eight major currencies | +0.14% a month | +1.1 |
+| The long-only laggard of a pair, above simply holding its sector | +0.20% a trade | +0.6 |
+
+The twenty-year pairs need one more line: their second half, from 2015,
+was negative even at the cost of owning the shares (0.10% a round trip
+and 0.5% a year to borrow). That is roughly what the cheapest
+mainstream share broker charges, so it is the cheap-broker case,
+already tested.
+
+**Real before costs, and too small to trade even cheaply.** The
+pre-market reversal is the only effect found with a convincing
+t-statistic: a share's move before the open partly reverses by 10:00 New
+York (t -3.1). Fading the largest fifth of those moves earns under 0.08% a
+trade, before costs, in the hour when spreads are widest. It was measured
+on mid-prices and never tested as a strategy.
+
+**What a cheaper platform can and cannot change.** The cheapest retail
+routes remove the costs that dominated here. Owning shares outright has
+no overnight financing, borrowing large US shares to short them is
+cheap, and futures carry no financing markup. But costs only decide the
+result when there is something before costs to keep, and in these tests
+there almost never was. The only consistently positive figure across
+this project and its Trading 212 predecessor was the market's own rise,
+and that is had most cheaply by holding an index fund.
+
 ## Lessons about method, which outlive the strategy
 
 1. **A correctly implemented wrong measurement looks exactly like a right
