@@ -1,7 +1,8 @@
 # Findings
 
 What ten weeks of building and testing a short-horizon CFD strategy found,
-from 2026-08-24 to 2026-11-04. The short version: **the strategy had no
+from 2026-08-24 to 2026-11-04, plus the statistical-arbitrage tests run on
+its archive on 2026-12-22. The short version: **the strategy had no
 edge, and nothing tried in its place found one.** This file is the summary.
 `CLAUDE.md` holds the full record, with every figure, every
 pre-registration and every retraction, in the order they happened.
@@ -105,6 +106,32 @@ result.
   would survive, it made 1.2%. The result came from the two winners, not
   from the rule.
 
+## After the close: statistical arbitrage and pairs
+
+Run on the archived data on 2026-12-22, each test written down before it
+ran. Stat arb was the one family that never needs to know which way the
+market goes, which is the thing every earlier test found unpredictable.
+
+- **Sector-neutral residual reversal** (a share that has run ahead of its
+  sector falls back). Absent on these names: -0.07% a trade before costs,
+  slightly worse than the same trades with their signs shuffled. Two legs
+  of spread then cost about 0.3% a trade.
+- **Pairs chosen on the last year's prices.** A small lean before costs,
+  never significant. On Capital's terms the financing on a seven-week hold
+  cost more than the spread, and every variant lost. Changing the number of
+  pairs or how they were ranked did not help. Re-choosing those settings
+  every month roughly tripled the loss.
+- **Twenty years of correlation pairs, at the cost of owning the shares.**
+  Positive in 2006-2014, negative on balance since 2015, and never
+  significant after costs. The edge the literature describes was there
+  once and has gone. On CFD terms every variant lost about 1.4-1.8% a
+  trade.
+- **Blocking shorts.** The CFD engine run long-or-flat lost about half as
+  much (0.27% a day against 0.53%), almost entirely because it traded half
+  as much. It still lost money in every year. Pairs with only the laggard
+  bought, which is all Trading 212 Invest allows, earned less than simply
+  holding the laggard's sector.
+
 ## Lessons about method, which outlive the strategy
 
 1. **A correctly implemented wrong measurement looks exactly like a right
@@ -133,7 +160,8 @@ result.
 
 ## The repository
 
-The code is kept as it stood at the close, under the MIT licence. Its 3,923
+The code is kept as it stood at the close, under the MIT licence, plus
+the scripts for the tests above in `cfdinvest/research/statarb/`. Its 3,923
 tests run offline. `CLAUDE.md` explains the system's principles and records
 every finding in sequence. Each package's README explains the failure that
 package exists to prevent. Nothing in the repository runs or deals any more.
